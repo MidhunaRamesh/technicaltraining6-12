@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A responsive demo payment gateway checkout webpage." />
+  <title>PayEase | Secure Checkout Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PayEase home">
+      <span class="brand-mark">P</span><span>PayEase</span>
+      <span class="demo-tag">DEMO</span>
+    </a>
+    <div class="secure-note"><span class="lock">▣</span> Demo checkout experience</div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <p class="eyebrow">SIMPLE · FAST · CONVENIENT</p>
+      <h1>Complete your<br><span>payment.</span></h1>
+      <p class="intro-copy">Choose your preferred payment method to complete this sample checkout.</p>
+      <div class="trust-row">
+        <span>✓ Clear pricing</span><span>✓ Instant demo result</span><span>✓ No real transaction</span>
+      </div>
+    </section>
+
+    <section class="checkout-grid" aria-label="Checkout">
+      <div class="payment-card">
+        <div class="card-heading">
+          <div>
+            <p class="section-kicker">PAYMENT METHOD</p>
+            <h2>Choose how to pay</h2>
+          </div>
+          <span class="step-pill">STEP 2 OF 2</span>
+        </div>
+
+        <div class="method-tabs" role="tablist" aria-label="Payment methods">
+          <button class="method-tab active" type="button" data-method="upi" role="tab" aria-selected="true">
+            <span class="method-icon upi-icon">U</span><span>UPI</span>
+          </button>
+          <button class="method-tab" type="button" data-method="card" role="tab" aria-selected="false">
+            <span class="method-icon card-icon">▰</span><span>Card</span>
+          </button>
+          <button class="method-tab" type="button" data-method="netbanking" role="tab" aria-selected="false">
+            <span class="method-icon bank-icon">▥</span><span>Net Banking</span>
+          </button>
+          <button class="method-tab" type="button" data-method="wallet" role="tab" aria-selected="false">
+            <span class="method-icon wallet-icon">▣</span><span>Wallet</span>
+          </button>
+        </div>
+
+        <form id="paymentForm" novalidate>
+          <div class="method-panel active" id="upiPanel">
+            <div class="panel-title">
+              <div><h3>Pay using UPI</h3><p>Enter a sample UPI ID for this demo.</p></div>
+              <span class="upi-brand">UPI</span>
+            </div>
+            <label for="upiId">UPI ID</label>
+            <div class="input-with-icon">
+              <input id="upiId" type="text" placeholder="yourname@bank" autocomplete="off" />
+              <span class="field-suffix">@</span>
+            </div>
+            <p class="field-hint">Example: demo@upi</p>
+            <div class="quick-options">
+              <span class="quick-label">SUPPORTED APPS</span>
+              <span class="app-chip">GPay</span><span class="app-chip">PhonePe</span><span class="app-chip">Paytm</span>
+            </div>
+          </div>
+
+          <div class="method-panel" id="cardPanel">
+            <div class="panel-title">
+              <div><h3>Credit or debit card</h3><p>Use fictional details only. No card data is sent anywhere.</p></div>
+              <span class="card-logos">VISA · MC</span>
+            </div>
+            <label for="cardName">Cardholder name</label>
+            <input id="cardName" type="text" placeholder="Name on card" autocomplete="off" />
+            <label for="cardNumber">Card number</label>
+            <input id="cardNumber" type="text" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" autocomplete="off" />
+            <div class="two-fields">
+              <div><label for="expiry">Expiry date</label><input id="expiry" type="text" maxlength="5" placeholder="MM/YY" autocomplete="off" /></div>
+              <div><label for="cvv">CVV</label><input id="cvv" type="password" inputmode="numeric" maxlength="4" placeholder="•••" autocomplete="off" /></div>
+            </div>
+          </div>
+
+          <div class="method-panel" id="netbankingPanel">
+            <div class="panel-title">
+              <div><h3>Net Banking</h3><p>Select a bank to continue in demo mode.</p></div>
+              <span class="bank-symbol">▥</span>
+            </div>
+            <label for="bank">Select your bank</label>
+            <select id="bank">
+              <option value="">Choose a bank</option>
+              <option>State Bank of India</option>
+              <option>HDFC Bank</option>
+              <option>ICICI Bank</option>
+              <option>Axis Bank</option>
+              <option>Kotak Mahindra Bank</option>
+            </select>
+          </div>
+
+          <div class="method-panel" id="walletPanel">
+            <div class="panel-title">
+              <div><h3>Mobile Wallet</h3><p>Choose a wallet for the sample transaction.</p></div>
+              <span class="wallet-symbol">▣</span>
+            </div>
+            <div class="wallet-options">
+              <label class="choice-card"><input type="radio" name="wallet" value="Paytm Wallet"><span class="choice-logo paytm">paytm</span><span>Paytm Wallet</span></label>
+              <label class="choice-card"><input type="radio" name="wallet" value="Amazon Pay"><span class="choice-logo amazon">a</span><span>Amazon Pay</span></label>
+              <label class="choice-card"><input type="radio" name="wallet" value="Mobikwik"><span class="choice-logo mobi">M</span><span>Mobikwik</span></label>
+            </div>
+          </div>
+
+          <div class="error-message" id="errorMessage" role="alert" aria-live="polite"></div>
+          <button class="pay-button" type="submit"><span>Pay securely</span><span id="payButtonAmount">₹1,499.00 →</span></button>
+          <p class="demo-disclaimer">Demo only — this page does not process payments or collect real payment information.</p>
+        </form>
+      </div>
+
+      <aside class="order-card">
+        <div class="order-top">
+          <p class="section-kicker">ORDER SUMMARY</p>
+          <span class="order-status"><i></i> Pending</span>
+        </div>
+        <div class="product-row">
+          <div class="product-art"><span>✦</span></div>
+          <div class="product-info"><h3>Everyday Essentials</h3><p>Premium bundle · 1 item</p></div>
+        </div>
+        <div class="summary-lines">
+          <div><span>Subtotal</span><strong>₹1,299.00</strong></div>
+          <div><span>Delivery</span><strong class="free">FREE</strong></div>
+          <div><span>Taxes</span><strong>₹200.00</strong></div>
+        </div>
+        <div class="total-line"><span>Total payable</span><strong>₹1,499.00</strong></div>
+        <div class="order-footer">
+          <div class="secure-icon">✓</div>
+          <div><strong>Your payment is in safe hands</strong><p>This is a frontend demonstration. No money will be charged.</p></div>
+        </div>
+        <div class="order-id">ORDER ID <strong>PE-2026-01492</strong></div>
+      </aside>
+    </section>
+    <footer>© 2026 PayEase Demo <span>Built for learning · Not a real payment service</span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="resultModal" aria-hidden="true">
+    <div class="result-modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <div class="result-check" id="resultIcon">✓</div>
+      <p class="section-kicker" id="resultKicker">DEMO TRANSACTION</p>
+      <h2 id="resultTitle">Payment successful!</h2>
+      <p id="resultText">Your sample payment has been completed successfully.</p>
+      <div class="receipt">
+        <div><span>Amount</span><strong>₹1,499.00</strong></div>
+        <div><span>Reference</span><strong id="referenceNumber">PE-DEMO-000001</strong></div>
+        <div><span>Payment mode</span><strong id="receiptMethod">UPI</strong></div>
+        <div><span>Status</span><strong class="success-text" id="receiptStatus">SUCCESS</strong></div>
+      </div>
+      <button class="done-button" id="doneButton" type="button">Back to checkout</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
